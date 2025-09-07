@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OASIS API Client</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-cube"></i> OASIS API Client</h1>
+            <p>Interactive web client for Avatar and NFT Controller endpoints</p>
+        </header>
+
+        <!-- API URL Configuration -->
+        <div class="config-section">
+            <h2><i class="fas fa-cog"></i> API Configuration</h2>
+            <div class="config-form">
+                <input type="text" id="apiUrl" placeholder="API Base URL" value="https://localhost:5004">
+                <button onclick="updateApiUrl()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update URL
+                </button>
+                <span id="currentUrl" class="current-url"></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Avatar Section -->
+            <div class="section">
+                <h2><i class="fas fa-user"></i> Avatar Controller</h2>
+                
+                <!-- Authentication -->
+                <div class="subsection">
+                    <h3>Authentication</h3>
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="authUsername" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="authPassword" placeholder="Enter password">
+                    </div>
+                    <button onclick="authenticate()" class="btn btn-success">
+                        <i class="fas fa-sign-in-alt"></i> Authenticate
+                    </button>
+                </div>
+
+                <!-- Registration -->
+                <div class="subsection">
+                    <h3>Registration</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name:</label>
+                            <input type="text" id="regFirstName" placeholder="First Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name:</label>
+                            <input type="text" id="regLastName" placeholder="Last Name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="regEmail" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="regUsername" placeholder="Username">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Password:</label>
+                            <input type="password" id="regPassword" placeholder="Password">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password:</label>
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm Password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Avatar Type:</label>
+                        <select id="regAvatarType">
+                            <option value="User">User</option>
+                            <option value="Wizard">Wizard</option>
+                            <option value="System">System</option>
+                        </select>
+                    </div>
+                    <button onclick="register()" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+
+                <!-- Avatar Queries -->
+                <div class="subsection">
+                    <h3>Avatar Queries</h3>
+                    <div class="form-group">
+                        <label>Username to search:</label>
+                        <input type="text" id="searchUsername" placeholder="Enter username">
+                    </div>
+                    <div class="button-group">
+                        <button onclick="getAllAvatars()" class="btn btn-info">
+                            <i class="fas fa-users"></i> Get All Avatars
+                        </button>
+                        <button onclick="getAvatarByUsername()" class="btn btn-info">
+                            <i class="fas fa-search"></i> Get by Username
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NFT Section -->
+            <div class="section">
+                <h2><i class="fas fa-coins"></i> NFT Controller</h2>
+                
+                <!-- NFT Queries -->
+                <div class="subsection">
+                    <h3>NFT Queries</h3>
+                    <div class="form-group">
+                        <label>NFT ID:</label>
+                        <input type="text" id="nftId" placeholder="Enter NFT ID (GUID)">
+                    </div>
+                    <div class="form-group">
+                        <label>Avatar ID:</label>
+                        <input type="text" id="avatarId" placeholder="Enter Avatar ID (GUID)">
+                    </div>
+                    <div class="button-group">
+                        <button onclick="loadAllNfts()" class="btn btn-info">
+                            <i class="fas fa-list"></i> Load All NFTs
+                        </button>
+                        <button onclick="loadNftById()" class="btn btn-info">
+                            <i class="fas fa-search"></i> Load NFT by ID
+                        </button>
+                        <button onclick="loadNftsForAvatar()" class="btn btn-info">
+                            <i class="fas fa-user-tag"></i> Load NFTs for Avatar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mint NFT -->
+                <div class="subsection">
+                    <h3>Mint NFT</h3>
+                    <div class="form-group">
+                        <label>Title:</label>
+                        <input type="text" id="mintTitle" placeholder="NFT Title">
+                    </div>
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <textarea id="mintDescription" placeholder="NFT Description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL:</label>
+                        <input type="url" id="mintImageUrl" placeholder="Image URL">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price:</label>
+                            <input type="number" id="mintPrice" placeholder="0.0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Number to Mint:</label>
+                            <input type="number" id="mintNumber" placeholder="1" min="1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Off-chain Provider:</label>
+                            <select id="mintOffChainProvider">
+                                <option value="IPFSOASIS">IPFS</option>
+                                <option value="PinataOASIS">Pinata</option>
+                                <option value="LocalFileOASIS">Local File</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>On-chain Provider:</label>
+                            <select id="mintOnChainProvider">
+                                <option value="EthereumOASIS">Ethereum</option>
+                                <option value="PolygonOASIS">Polygon</option>
+                                <option value="SolanaOASIS">Solana</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="mintNft()" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Mint NFT
+                    </button>
+                </div>
+
+                <!-- Send NFT -->
+                <div class="subsection">
+                    <h3>Send NFT</h3>
+                    <div class="form-group">
+                        <label>Mint Wallet Address:</label>
+                        <input type="text" id="sendMintWallet" placeholder="Mint wallet address">
+                    </div>
+                    <div class="form-group">
+                        <label>From Wallet Address:</label>
+                        <input type="text" id="sendFromWallet" placeholder="From wallet address">
+                    </div>
+                    <div class="form-group">
+                        <label>To Wallet Address:</label>
+                        <input type="text" id="sendToWallet" placeholder="To wallet address">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From Provider:</label>
+                            <select id="sendFromProvider">
+                                <option value="EthereumOASIS">Ethereum</option>
+                                <option value="PolygonOASIS">Polygon</option>
+                                <option value="SolanaOASIS">Solana</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>To Provider:</label>
+                            <select id="sendToProvider">
+                                <option value="EthereumOASIS">Ethereum</option>
+                                <option value="PolygonOASIS">Polygon</option>
+                                <option value="SolanaOASIS">Solana</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount:</label>
+                        <input type="number" id="sendAmount" placeholder="0.0" step="0.01">
+                    </div>
+                    <button onclick="sendNft()" class="btn btn-warning">
+                        <i class="fas fa-paper-plane"></i> Send NFT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Response Section -->
+        <div class="response-section">
+            <h2><i class="fas fa-terminal"></i> API Response</h2>
+            <div class="response-container">
+                <pre id="responseOutput">Ready to make API calls...</pre>
+            </div>
+            <button onclick="clearResponse()" class="btn btn-secondary">
+                <i class="fas fa-trash"></i> Clear Response
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

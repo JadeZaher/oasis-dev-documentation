@@ -1,0 +1,93 @@
+# OASIS API Controllers Functionality Roadmap
+
+## Overview
+This document catalogs unimplemented, commented out, or TODO-marked endpoints in the OASIS API controllers, describing what each feature would theoretically accomplish.
+
+## Core Systems 🔴
+
+### CargoController.cs - Blockchain Trading Platform
+**Status:** Entirely commented out
+**Would implement:** Complete marketplace with account management, purchase/sale operations, order tracking, and NFT collectibles.
+**Impact:** Decentralized marketplace for virtual cargo items and supply chain assets.
+
+### CoreController.cs - Application Generation
+**Status:** Placeholder implementation  
+**Would implement:** `GenerateMoon` - Create new OASIS applications with boilerplate code generation.
+**Impact:** Low-code/no-code platform for decentralized app development.
+
+### DataController.cs - Hybrid Storage
+**Status:** One unimplemented feature
+**Would implement:** `SaveHolonOffChain` - Off-chain metadata storage with on-chain hash references.
+**Impact:** Cost-effective large data storage with blockchain integrity.
+
+### WalletController.cs - Financial Infrastructure
+**Status:** Major functionality missing
+**Would implement:** Complete wallet management with multi-currency support and cross-chain transfers.
+**Impact:** Comprehensive cryptocurrency wallet for multiple blockchain networks.
+
+## Feature Systems 🟡
+
+### MapController.cs - Virtual World Navigation
+**Status:** Entirely commented out
+**Would implement:** 3D mapping with search, routing, rendering, and interactive controls.
+**Impact:** Immersive virtual world experience with integrated quest systems.
+
+### MissionController.cs - Structured Gameplay
+**Status:** Entirely commented out
+**Would implement:** Mission management with creation, tracking, and completion systems.
+**Impact:** MMORPG-style structured objectives and progression.
+
+### QuestController.cs - Adventure Gaming
+**Status:** Entirely commented out  
+**Would implement:** Quest system with user-generated content and map integration.
+**Impact:** Dynamic adventure system with community-created quests.
+
+### ChatController.cs - Real-time Communication
+**Status:** Placeholder
+**Would implement:** Real-time chat sessions between avatars.
+**Impact:** In-platform communication capabilities.
+
+### FilesController.cs - Personal Data Management
+**Status:** Placeholder
+**Would implement:** Personal file storage and retrieval with metadata.
+**Impact:** Personal cloud storage integrated with OASIS identity.
+
+## Enhancement Systems 🟢
+
+### SCMS Controllers (14 files) - Enterprise Management
+**Status:** Entirely commented out
+**Would implement:** Complete supply chain management with contacts, contracts, deliveries, and workflow automation.
+**Impact:** Enterprise-grade business management on decentralized infrastructure.
+
+### EggsController.cs - Gamification
+**Status:** Multiple placeholders
+**Would implement:** Easter egg collection with treasure hunts and leaderboards.
+**Impact:** Platform exploration gamification.
+
+### SocialController.cs - Social Media Integration
+**Status:** Placeholders
+**Would implement:** Unified dashboard for external social media platforms.
+**Impact:** Centralized social media management.
+
+### VideoController.cs - Multimedia Communication
+**Status:** Placeholder
+**Would implement:** Real-time video calls in virtual environments.
+**Impact:** Face-to-face communication within virtual worlds.
+
+## Security Considerations ⚠️
+
+### KeysController.cs - Cryptographic Management
+**Issue:** Private key transmission security concerns
+**Would implement:** Multi-blockchain key management with enhanced security protocols.
+
+## Theoretical Platform Scope
+
+When implemented, these systems would create a comprehensive metaverse platform combining:
+- Virtual world exploration with 3D mapping
+- Blockchain economy with multi-currency systems
+- Social interaction through messaging and video
+- Gaming elements via quests and missions
+- Enterprise tools for business management
+- Development platform for decentralized apps
+
+This positions OASIS as a competitor to Meta's Horizon, Roblox, and enterprise solutions like SAP, leveraging blockchain for decentralization and user ownership.
